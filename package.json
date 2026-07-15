@@ -1,5 +1,5 @@
 {
-  "name": "team-site-template",
+  "name": "hired-next-week",
   "private": true,
   "sideEffects": false,
   "type": "module",
@@ -9,9 +9,17 @@
     "start": "bun run serve.ts",
     "publish": "bash ./publish.sh",
     "go-live": "bash ./go-live.sh",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "build-mobile": "bash ./build-mobile.sh",
+    "cap-init": "npx cap init 'Hired Next Week' 'com.hirednextweek.app'",
+    "cap-add-android": "npx cap add android",
+    "cap-sync": "npx cap sync",
+    "cap-open-android": "npx cap open android"
   },
   "dependencies": {
+    "@capacitor/android": "^8.4.2",
+    "@capacitor/cli": "^8.4.2",
+    "@capacitor/core": "^8.4.2",
     "@neondatabase/serverless": "^1.1.0",
     "@tanstack/react-router": "^1.158.1",
     "@tanstack/react-start": "^1.158.3",
