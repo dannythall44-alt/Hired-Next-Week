@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" rx="40" fill="url(#bg)"/>
+  <g transform="translate(48,38)" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 85V28a16 16 0 0116-16h32a16 16 0 0116 16v16m32 48h.08M8 100h80a16 16 0 0016-16V44a16 16 0 00-16-16H8a16 16 0 00-16 16v40a16 16 0 0016 16z"/>
+  </g>
+  <text x="96" y="155" text-anchor="middle" fill="#fff" font-size="14" font-weight="700" font-family="system-ui">HNW</text>
+</svg>
