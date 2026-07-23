@@ -216,6 +216,30 @@ export const applyToJobFn = createServerFn({ method: "POST" })
     return { success: true, applicationId: appId, showAd, appCount, job: jobRows[0] || null };
   });
 
+// ---- Subscription ----
+
+export const upgradeUserFn = createServerFn({ method: "POST" })
+  .validator((d: { userId: string }) => d)
+  .handler(async ({ data }) => {
+    await query(
+      `UPDATE users SET subscription_tier = 'paid' WHERE id = '${escapeStr(data.userId)}'`
+    );
+    // Refetch the updated user
+    const rows = await query(
+      `SELECT id, email, name, subscription_tier FROM users WHERE id = '${escapeStr(data.userId)}'`
+    );
+    if (rows.length === 0) throw new Error("User not found");
+    const r = rows[0];
+    return {
+      user: {
+        id: r.id as string,
+        email: r.email as string,
+        name: r.name as string,
+        subscription_tier: r.subscription_tier as string,
+      },
+    };
+  });
+
 export const getApplicationsFn = createServerFn({ method: "GET" })
   .validator((d: { userId: string; subscriptionTier: string }) => d)
   .handler(async ({ data }) => {
