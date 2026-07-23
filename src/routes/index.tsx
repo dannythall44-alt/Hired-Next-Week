@@ -207,7 +207,7 @@ function Home() {
                 </li>
               </ul>
               <a
-                href="/signup"
+                href="/upgrade"
                 className="mt-8 block w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-indigo-500 transition-colors"
               >
                 Upgrade to Pro
